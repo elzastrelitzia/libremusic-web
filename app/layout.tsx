@@ -16,6 +16,10 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   "https://elzastrelitzia.github.io/pulse-web";
 
+// Files in /public are served under the deployment's base path but are not
+// rewritten by Next, so hand-written paths need the prefix. Empty on Vercel.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "libremusic - Music streaming for everyone",
@@ -48,8 +52,8 @@ export const metadata: Metadata = {
   icons: {
     // Unlike og:image, icon hrefs are emitted verbatim, so they need the
     // root-absolute path rather than the relative form above.
-    icon: "/pulse-web/icon.png",
-    apple: "/pulse-web/icon.png",
+    icon: `${BASE}/icon.png`,
+    apple: `${BASE}/icon.png`,
   },
 };
 

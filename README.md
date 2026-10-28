@@ -31,14 +31,21 @@ Brand assets in `public/` are copies of files from the app repository. The favic
 
 ## Deployment
 
-Static export, served by GitHub Pages at `/pulse-web/`.
+Two targets, one codebase:
 
-- `next.config.ts` sets `output: "export"` and `basePath: "/pulse-web"`.
+- **GitHub Pages**, at `/pulse-web/`. `.github/workflows/deploy.yml` builds on every push to `master` and publishes `out/`. Note the branch is `master`, not `main`.
+- **Vercel**, at the domain root. Import the repo and change nothing; Vercel runs `npm run build` and serves `out/`.
+
+Why: GitHub Pages serves the repo from a subpath, Vercel from `/`. `next.config.ts` reads `BASE_PATH` and defaults to empty, so an unset variable gives a root deploy. The workflow sets `BASE_PATH=/pulse-web`. Building for Pages by hand needs the same variable:
+
+```sh
+BASE_PATH=/pulse-web npm run build
+```
+
 - `public/.nojekyll` stops Pages from trying to build a Jekyll site.
-- `.github/workflows/deploy.yml` builds on every push to `master` and publishes the `out/` directory. Note the branch is `master`, not `main`.
 - Set `NEXT_PUBLIC_SITE_URL` if you move to a custom domain, so Open Graph URLs resolve. It defaults to the GitHub Pages origin.
 
-`basePath` rewrites Next assets but not raw `<img>` or metadata paths, so `/pulse-web/logo.svg` and `/pulse-web/icon.png` are spelled out by hand. Change both if the repo slug changes.
+`basePath` rewrites Next's own assets but not files in `public/`, so hand-written `<img src>`, metadata icon paths, and the trail's CSS `url()` read `NEXT_PUBLIC_BASE_PATH` instead of hardcoding the slug. One variable feeds both.
 
 ## License
 

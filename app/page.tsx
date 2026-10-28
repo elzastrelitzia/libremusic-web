@@ -41,7 +41,7 @@ export default async function Home() {
           <a href="#top" className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/pulse-web/logo.svg"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.svg`}
               alt=""
               width={22}
               height={22}

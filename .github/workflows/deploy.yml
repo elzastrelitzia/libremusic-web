@@ -25,7 +25,11 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
+      # GitHub Pages serves the repo under a subpath, Vercel serves the domain
+      # root. This is the only difference between the two builds.
       - run: npm run build
+        env:
+          BASE_PATH: /pulse-web
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

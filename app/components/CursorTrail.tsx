@@ -15,16 +15,20 @@ import { useEffect, useRef } from "react";
 // spawn. No chase chain, no per-frame transform writes, no React state. The
 // container clips at the viewport, so a glyph that has fallen 120vh is gone
 // without any cleanup.
+// Files in /public are not rewritten by Next's basePath, so the prefix comes
+// from the build. Empty on Vercel, /pulse-web on GitHub Pages.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const GLYPHS = [
-  "/pulse-web/notes/clef-treble.svg",
-  "/pulse-web/notes/music-2.svg",
-  "/pulse-web/notes/music-3.svg",
-  "/pulse-web/notes/music-4.svg",
-  "/pulse-web/notes/music.svg",
-  "/pulse-web/notes/audio-waveform.svg",
-  "/pulse-web/notes/clef-alto.svg",
-  "/pulse-web/notes/clef-bass.svg",
-  "/pulse-web/notes/list-music.svg",
+  `${BASE}/notes/clef-treble.svg`,
+  `${BASE}/notes/music-2.svg`,
+  `${BASE}/notes/music-3.svg`,
+  `${BASE}/notes/music-4.svg`,
+  `${BASE}/notes/music.svg`,
+  `${BASE}/notes/audio-waveform.svg`,
+  `${BASE}/notes/clef-alto.svg`,
+  `${BASE}/notes/clef-bass.svg`,
+  `${BASE}/notes/list-music.svg`,
 ];
 
 // Pointer travel between spawns, in pixels.
