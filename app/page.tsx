@@ -62,7 +62,7 @@ export default async function Home() {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero: asymmetric split. Text left, real device screenshot right. */}
+        {/* hero: text left, screenshot right */}
         <section className="mx-auto flex min-h-[80dvh] w-full max-w-6xl items-center px-5 pt-16 pb-20 sm:pt-20 lg:min-h-0 lg:pt-24 lg:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div className="reveal">
@@ -95,8 +95,7 @@ export default async function Home() {
               <div className="reveal mx-auto hidden w-full max-w-[260px] lg:block lg:max-w-[280px]">
                 <div className="r-panel border border-line bg-surface-2 p-2.5">
                   <div className="overflow-hidden rounded-[4px] border border-line">
-                    {/* Raw GitHub does not honour image optimisation params, so
-                        next/image would gain nothing here. */}
+                    {/* next/image gains nothing on raw GitHub */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={hero.src}
@@ -114,7 +113,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Gallery: horizontal scroll-snap, deliberately not a card row. */}
+        {/* gallery: horizontal scroll-snap */}
         {shots && (
           <section
             id="screenshots"
@@ -135,7 +134,7 @@ export default async function Home() {
           </section>
         )}
 
-        {/* Bento grid: 5 cells, 5 items, no empty tile. Mixed surfaces. */}
+        {/* bento grid, mixed surfaces */}
         <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28">
           <h2 className="max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl">
             What it does
@@ -196,8 +195,7 @@ export default async function Home() {
               </p>
             </div>
 
-            {/* Row 3 mirrors row 1: 4 + 2. The wide cell keeps a row layout
-                internally, otherwise one line of copy floats in a 750px band. */}
+            {/* wide cell uses row layout */}
             <div className="col-span-1 flex flex-col justify-center gap-x-6 gap-y-3 rounded-lg border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-center sm:p-8 lg:col-span-4">
               <Prohibit size={22} weight="bold" className="shrink-0 text-ink" />
               <div>
@@ -220,7 +218,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Download: real release metadata, read from the GitHub API. */}
+        {/* download: release metadata */}
         <section
           id="download"
           className="scroll-mt-20 border-t border-line bg-surface py-20 lg:py-28"

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Monochrome tokens. The libremusic brand mark is pure black on white, so the whole
-   page stays neutral. No accent hue is introduced anywhere. */
+/* monochrome tokens */
 :root {
   --canvas: #ffffff;
   --surface: #f6f6f7;
@@ -49,12 +48,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 
-  /* Reserve the scrollbar so locking scroll does not shift the page sideways. */
+  /* reserve scrollbar, avoid layout shift */
   scrollbar-gutter: stable;
 }
 
-/* Lock the page while a lightbox is open. :has() means no JS and no state to
-   keep in sync with the dialog's open attribute. */
+/* lock scroll while dialog open */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -68,7 +66,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* One radius scale for the whole page: 8px panels, 6px buttons, 4px chips. */
+/* one radius scale: 8/6/4px */
 .r-panel {
   border-radius: 8px;
 }
@@ -81,7 +79,7 @@ body {
   border-radius: 4px;
 }
 
-/* Hairline texture used on one bento cell so the grid is not all flat cards. */
+/* hatch texture for one cell */
 .hatch {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -118,9 +116,7 @@ body {
   }
 }
 
-/* Scroll-driven reveal. No JS, no scroll listener. Collapses to static when the
-   user asks for reduced motion, and stays hidden-but-visible on old engines
-   only if the browser ignores animation-timeline (in which case it shows). */
+/* scroll-driven reveal */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
@@ -146,12 +142,6 @@ img {
   -webkit-user-drag: none;
   user-select: none;
 }
-
-/* The snake sprites are dark marks on an opaque white background. On a light
-   canvas those white squares are invisible, so multiply drops the white and
-   keeps only the mark. Dark mode needs no blend: the white tiles read as light
-   blocks against the dark page. */
-
 
 @keyframes marquee {
   from {

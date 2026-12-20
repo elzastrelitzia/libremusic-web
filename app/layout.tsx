@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// public paths are not rewritten by basePath, so add the prefix by hand
+// public files miss basePath; add prefix
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     images: ["icon.png"],
   },
   icons: {
-    // icon hrefs are emitted verbatim, so they need the base path prefix
+    // icons emitted verbatim, need base path
     icon: `${BASE}/icon.png`,
     apple: `${BASE}/icon.png`,
   },

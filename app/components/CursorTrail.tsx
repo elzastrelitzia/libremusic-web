@@ -2,21 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// Music glyphs that spawn under the pointer, pop in, spin, and fall out of the
-// viewport. One is spawned each time the pointer has travelled past GAP, cycling
-// through the pool, so the effect is driven by distance rather than by time.
-//
-// Built on the Web Animations API, which is native, so there is no library here.
-// GSAP's elastic.out(1, 0.3) and back.in(.4) are approximated with cubic-beziers:
-//   elastic.out -> cubic-bezier(0.34, 1.56, 0.64, 1)  overshoots and settles
-//   back.in     -> cubic-bezier(0.36, 0, 0.66, -0.56)  accelerates into the fall
-//
-// ponytail: one rAF loop that only measures distance, one animated element per
-// spawn. No chase chain, no per-frame transform writes, no React state. The
-// container clips at the viewport, so a glyph that has fallen 120vh is gone
-// without any cleanup.
-// Files in /public are not rewritten by Next's basePath, so the prefix comes
-// from the build. Empty on Vercel, /pulse-web on GitHub Pages.
+// music glyphs spawn along pointer travel
+// base path prefix for public files
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const GLYPHS = [
@@ -31,7 +18,7 @@ const GLYPHS = [
   `${BASE}/notes/list-music.svg`,
 ];
 
-// Pointer travel between spawns, in pixels.
+// pixel gap between spawns
 const GAP = 100;
 const SIZE = 22;
 const DUR = 1000;
@@ -46,7 +33,7 @@ export function CursorTrail() {
     const root = ref.current;
     if (!root) return;
 
-    // Pointer only, and nothing for anyone who asked for reduced motion.
+    // pointer devices only, respect reduced motion
     if (!window.matchMedia("(pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -60,13 +47,10 @@ export function CursorTrail() {
       const el = pool[index % pool.length];
       index++;
 
-      // Cancel whatever this glyph was doing. Cancelling reverts it to the base
-      // opacity-0 style, so the next animation always starts from a clean slate.
+      // cancel resets to base opacity-0
       for (const a of el.getAnimations()) a.cancel();
 
-      // left/top place it under the pointer. The static transform centres it on
-      // that point, and the animated translate/rotate/scale below compose with
-      // it rather than replacing it, so no extra wrapper element is needed.
+      // static transform centres glyph on pointer
       el.style.left = `${mouse.x}px`;
       el.style.top = `${mouse.y}px`;
 
@@ -126,11 +110,7 @@ export function CursorTrail() {
       className="pointer-events-none fixed inset-0 z-50 overflow-hidden text-ink"
     >
       {GLYPHS.map((src) => (
-        // Masked rather than <img>, because currentColor does not cross an
-        // <img> boundary: an external SVG resolves it against its own default
-        // and would render black-on-black in dark mode. As a mask the file only
-        // supplies the shape and bg-current supplies the colour, so the glyph
-        // follows the theme token with no dark-mode code of its own.
+        // mask so glyph follows currentColor
         <div
           key={src}
           className="absolute top-0 left-0 opacity-0"

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 import type { Screenshot } from "../lib/release";
 
-/** marquee on desktop, snap carousel on mobile, one shared lightbox */
+/** marquee desktop, snap mobile, shared lightbox */
 export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [src, setSrc] = useState<string | null>(null);
@@ -16,9 +16,9 @@ export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
 
   return (
     <>
-      {/* duplicated for the marquee loop; second copy hidden on mobile */}
+      {/* marquee duplicate, hidden on mobile */}
       <div className="marquee mt-12 snap-x snap-mandatory overflow-x-auto pb-2 [scrollbar-width:none] sm:snap-none sm:overflow-hidden [&::-webkit-scrollbar]:hidden">
-        {/* 80vw card + 10vw padding = one viewport, so snap-center centres each image */}
+        {/* card + padding = one viewport */}
         <ul className="marquee-track flex w-max items-start gap-5 px-[10vw] sm:px-0">
           {[...shots, ...shots].map((shot, i) => (
             <li
@@ -33,7 +33,7 @@ export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
                 aria-label={`Enlarge libremusic app screen ${(i % shots.length) + 1} of ${shots.length}`}
                 className="r-panel block w-[80vw] cursor-zoom-in border border-line bg-canvas p-2 transition-shadow duration-200 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)] sm:w-[232px]"
               >
-                {/* fixed box so cards match height despite aspect differences */}
+                {/* fixed box keeps cards equal height */}
                 <span className="block aspect-[400/860] overflow-hidden rounded-[4px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -52,7 +52,7 @@ export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
         </ul>
       </div>
 
-      {/* no position utility; UA modal is fixed and w-fit centres the image */}
+      {/* no position utility; modal is fixed */}
       <dialog
         ref={ref}
         onClose={() => setSrc(null)}

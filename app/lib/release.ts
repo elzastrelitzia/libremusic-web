@@ -17,10 +17,7 @@ export type Screenshot = {
 
 const CONTENTS_API = `https://api.github.com/repos/${REPO}/contents`;
 
-/** Intrinsic size only. The rendered box is locked by an aspect-ratio on the
- *  wrapper, so the 3% aspect gap between the 400x860 and 720x1600 batches never
- *  reaches layout. Read real dimensions from the blob header only if something
- *  starts relying on the intrinsic size again. */
+/** intrinsic size only; wrapper locks aspect */
 const SHOT_W = 400;
 const SHOT_H = 860;
 
@@ -28,11 +25,7 @@ function isImage(name: string) {
   return /\.(png|jpe?g|webp)$/i.test(name);
 }
 
-/** Screenshots served straight from GitHub's CDN, newest release first.
- *  Each release keeps its own folder under assets/screenshots, so the release
- *  folder is listed before the folder root and the older shots trail on the
- *  right. Returns null when nothing is found, so the gallery unmounts instead
- *  of rendering broken images. */
+/** newest release screenshots, null if none */
 export async function getScreenshots(version?: string): Promise<Screenshot[] | null> {
   const dirs = [
     ...(version ? [`assets/screenshots/${version.replace(/^v/, "")}`] : []),
@@ -46,7 +39,6 @@ export async function getScreenshots(version?: string): Promise<Screenshot[] | n
     try {
       const res = await fetch(`${CONTENTS_API}/${dir}?ref=main`, {
         headers: { Accept: "application/vnd.github+json" },
-        next: { revalidate: 3600 },
       });
       if (!res.ok) continue;
 
@@ -84,12 +76,11 @@ type GitHubRelease = {
   assets?: GitHubAsset[];
 };
 
-/** Newest published GitHub release, or null when the API is unreachable. */
+/** latest release, null if unreachable */
 export async function getLatestRelease(): Promise<Release | null> {
   try {
     const res = await fetch(API, {
       headers: { Accept: "application/vnd.github+json" },
-      next: { revalidate: 3600 },
     });
     if (!res.ok) return null;
 
