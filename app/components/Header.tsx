@@ -1,4 +1,4 @@
-import { DownloadSimple } from "@phosphor-icons/react/dist/ssr";
+import { DownloadSimple, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 
 import { REPO_URL } from "../lib/site";
 
@@ -20,9 +20,10 @@ export function Header() {
         <div className="flex items-center gap-1 sm:gap-2">
           <a
             href={REPO_URL}
-            className="r-btn hidden px-3 py-2 text-sm text-muted transition-colors hover:text-ink sm:inline-block"
+            aria-label="Source code"
+            className="hidden items-center justify-center rounded-full p-2 text-muted transition-colors hover:text-ink sm:inline-flex"
           >
-            Source code
+            <GithubLogo size={20} weight="bold" />
           </a>
           <a
             href="#download"
