@@ -17,6 +17,13 @@ export type Screenshot = {
 
 const CONTENTS_API = `https://api.github.com/repos/${REPO}/contents`;
 
+const HEADERS: HeadersInit = {
+  Accept: "application/vnd.github+json",
+  ...(process.env.GITHUB_TOKEN && {
+    Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+  }),
+};
+
 /** intrinsic size only; wrapper locks aspect */
 const SHOT_W = 400;
 const SHOT_H = 860;
@@ -38,7 +45,7 @@ export async function getScreenshots(version?: string): Promise<Screenshot[] | n
   for (const dir of dirs) {
     try {
       const res = await fetch(`${CONTENTS_API}/${dir}?ref=main`, {
-        headers: { Accept: "application/vnd.github+json" },
+        headers: HEADERS,
       });
       if (!res.ok) continue;
 
@@ -80,7 +87,7 @@ type GitHubRelease = {
 export async function getLatestRelease(): Promise<Release | null> {
   try {
     const res = await fetch(API, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: HEADERS,
     });
     if (!res.ok) return null;
 
