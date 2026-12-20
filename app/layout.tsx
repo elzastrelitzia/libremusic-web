@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { SITE_URL } from "./lib/site";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -12,16 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://elzastrelitzia.github.io/pulse-web";
-
-// Files in /public are served under the deployment's base path but are not
-// rewritten by Next, so hand-written paths need the prefix. Empty on Vercel.
+// public paths are not rewritten by basePath, so add the prefix by hand
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   title: "libremusic - Music streaming for everyone",
   description:
     "libremusic is a lightweight Android music player for YouTube Music. Play almost any song, keep lyrics, cache tracks for offline listening, and sync playlists.",
@@ -38,9 +36,7 @@ export const metadata: Metadata = {
     title: "libremusic - Music streaming for everyone",
     description:
       "A lightweight Android music player for YouTube Music. Lyrics, offline cache, Material You themes, Android Auto.",
-    // No leading slash on purpose. metadataBase already ends in /pulse-web, so
-    // "/icon.png" would resolve to the domain root and "icon.png" resolves to
-    // /pulse-web/icon.png. Do not add the prefix here as well.
+    // relative to metadataBase, no leading slash
     images: [{ url: "icon.png", width: 512, height: 512, alt: "libremusic app icon" }],
   },
   twitter: {
@@ -50,8 +46,7 @@ export const metadata: Metadata = {
     images: ["icon.png"],
   },
   icons: {
-    // Unlike og:image, icon hrefs are emitted verbatim, so they need the
-    // root-absolute path rather than the relative form above.
+    // icon hrefs are emitted verbatim, so they need the base path prefix
     icon: `${BASE}/icon.png`,
     apple: `${BASE}/icon.png`,
   },
