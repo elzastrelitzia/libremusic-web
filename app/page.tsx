@@ -30,16 +30,16 @@ export default async function Home() {
       <div className="ambient" aria-hidden="true" />
       <CursorTrail />
 
-      <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur-md">
-        <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5">
-          <a href="#top" className="flex items-center gap-2.5">
+      <header className="sticky top-0 z-40 px-5 pt-4">
+        <nav className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-line bg-canvas/50 px-3 backdrop-blur-lg">
+          <a href="#top" className="flex items-center gap-1 px-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo.svg`}
               alt=""
-              width={22}
-              height={22}
-              className="h-[22px] w-[22px] dark:invert"
+              width={24}
+              height={24}
+              className="h-[24px] w-[24px] dark:invert"
             />
             <span className="text-[15px] font-medium tracking-tight">libremusic</span>
           </a>
@@ -52,7 +52,7 @@ export default async function Home() {
             </a>
             <a
               href="#download"
-              className="r-btn hidden items-center gap-2 bg-ink px-3.5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink-2 active:scale-[0.98] sm:inline-flex"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink-2 active:scale-[0.98]"
             >
               <DownloadSimple size={16} weight="bold" />
               Download APK
