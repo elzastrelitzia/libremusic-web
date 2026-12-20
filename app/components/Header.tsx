@@ -45,7 +45,7 @@ export function Header() {
   return (
     <header
       inert={hidden}
-      className={`sticky top-0 z-40 px-5 pt-4 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+      className={`fixed inset-x-0 top-0 z-40 px-5 pt-4 transition-transform duration-300 ease-out motion-reduce:transition-none ${
         hidden ? "-translate-y-full" : ""
       }`}
     >
