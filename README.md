@@ -43,7 +43,7 @@ BASE_PATH=/pulse-web npm run build
 ```
 
 - `public/.nojekyll` stops Pages from trying to build a Jekyll site.
-- Set `NEXT_PUBLIC_SITE_URL` if you move to a custom domain, so Open Graph URLs resolve. It defaults to the GitHub Pages origin.
+- Set `NEXT_PUBLIC_SITE_URL` if you move to a custom domain, so Open Graph and sitemap URLs resolve. It defaults to the Vercel deployment.
 
 `basePath` rewrites Next's own assets but not files in `public/`, so hand-written `<img src>`, metadata icon paths, and the trail's CSS `url()` read `NEXT_PUBLIC_BASE_PATH` instead of hardcoding the slug. One variable feeds both.
 
