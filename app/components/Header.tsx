@@ -1,10 +1,54 @@
+"use client";
+
 import { DownloadSimple, GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { useEffect, useState } from "react";
 
 import { REPO_URL } from "../lib/site";
 
 export function Header() {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const section = document.getElementById("screenshots");
+    if (!section) return;
+
+    let raf = 0;
+    let lastY = window.scrollY;
+
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const nearShots = section.getBoundingClientRect().top <= 80;
+      if (y <= 8) {
+        setHidden(false);
+        lastY = y;
+      } else if (nearShots && y > lastY + 8) {
+        setHidden(true);
+        lastY = y;
+      } else if (y < lastY - 8) {
+        setHidden(false);
+        lastY = y;
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 px-5 pt-4">
+    <header
+      inert={hidden}
+      className={`sticky top-0 z-40 px-5 pt-4 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        hidden ? "-translate-y-full" : ""
+      }`}
+    >
       <nav className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-line bg-canvas/50 px-3 backdrop-blur-lg">
         <a href="#top" className="flex items-center gap-1 px-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
