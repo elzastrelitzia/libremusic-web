@@ -11,8 +11,6 @@ const ALL_RELEASES_URL =
   "https://github.com/elzastrelitzia/libremusic/releases";
 const API =
   "https://api.github.com/repos/elzastrelitzia/libremusic/releases/latest";
-const VIRUSTOTAL_BADGE =
-  "https://img.shields.io/badge/VirusTotal-Clean-brightgreen?style=flat-square&logo=virustotal&logoColor=white";
 
 type GitHubRelease = {
   tag_name: string;
@@ -85,18 +83,12 @@ export function ReleaseCard({ initial }: { initial: Release | null }) {
             </div>
           </dl>
           <a
-            href={VIRUSTOTAL_BADGE}
+            href="https://www.virustotal.com/gui/file-analysis/YjRmZjUyMjBmNDc1OTlmNDA4MmMwMzQ1NzU3MWU1YWU6MTc5Nzc2NjkwMA=="
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-block"
+            className="mt-7 inline-block text-sm text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={VIRUSTOTAL_BADGE}
-              alt="VirusTotal reports the latest libremusic APK as clean"
-              width={140}
-              height={20}
-            />
+            VirusTotal report
           </a>
         </div>
 
