@@ -9,66 +9,12 @@ export type Release = {
   apkSize: number | null;
 };
 
-export type Screenshot = {
-  src: string;
-  width: number;
-  height: number;
-};
-
-const CONTENTS_API = `https://api.github.com/repos/${REPO}/contents`;
-
 const HEADERS: HeadersInit = {
   Accept: "application/vnd.github+json",
   ...(process.env.GITHUB_TOKEN && {
     Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
   }),
 };
-
-/** intrinsic size only; wrapper locks aspect */
-const SHOT_W = 400;
-const SHOT_H = 860;
-
-function isImage(name: string) {
-  return /\.(png|jpe?g|webp)$/i.test(name);
-}
-
-/** newest release screenshots, null if none */
-export async function getScreenshots(version?: string): Promise<Screenshot[] | null> {
-  const dirs = [
-    ...(version ? [`assets/screenshots/${version.replace(/^v/, "")}`] : []),
-    "assets/screenshots",
-  ];
-
-  const seen = new Set<string>();
-  const shots: Screenshot[] = [];
-
-  for (const dir of dirs) {
-    try {
-      const res = await fetch(`${CONTENTS_API}/${dir}?ref=main`, {
-        headers: HEADERS,
-      });
-      if (!res.ok) continue;
-
-      const entries = (await res.json()) as {
-        name: string;
-        download_url: string | null;
-      }[];
-
-      for (const e of entries.sort((a, b) =>
-        a.name.localeCompare(b.name, "en", { numeric: true }),
-      )) {
-        const src = e.download_url;
-        if (!isImage(e.name) || !src || seen.has(src)) continue;
-        seen.add(src);
-        shots.push({ src, width: SHOT_W, height: SHOT_H });
-      }
-    } catch {
-      // try the next candidate
-    }
-  }
-
-  return shots.length ? shots : null;
-}
 
 type GitHubAsset = {
   name: string;

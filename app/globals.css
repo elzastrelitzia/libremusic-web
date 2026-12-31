@@ -55,11 +55,6 @@ html {
   outline-offset: 2px;
 }
 
-/* lock scroll while dialog open */
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
 body {
   background: var(--canvas);
   color: var(--ink);
@@ -144,37 +139,6 @@ body {
 img {
   -webkit-user-drag: none;
   user-select: none;
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 45s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@media (min-width: 640px) and (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow: visible;
-  }
-
-  .marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
 }
 
 ::selection {

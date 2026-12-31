@@ -1,14 +1,12 @@
-import { getLatestRelease, getScreenshots } from "./lib/release";
+import { getLatestRelease } from "./lib/release";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { Gallery } from "./components/Gallery";
 import { Features } from "./components/Features";
 import { Download } from "./components/Download";
 import { Footer } from "./components/Footer";
 
 export default async function Home() {
   const release = await getLatestRelease();
-  const shots = await getScreenshots(release?.version);
 
   return (
     <>
@@ -17,7 +15,6 @@ export default async function Home() {
 
       <main id="top" className="flex-1">
         <Hero />
-        <Gallery shots={shots} />
         <Features />
         <Download release={release} />
       </main>
