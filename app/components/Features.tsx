@@ -71,7 +71,7 @@ export function Features() {
       <h2 className="max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl">
         Features
       </h2>
-      <p className="italic max-w-[52ch] text-muted">
+      <p className="max-w-[52ch] text-muted">
         with screenshots.
       </p>
 

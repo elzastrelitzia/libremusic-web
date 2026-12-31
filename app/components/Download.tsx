@@ -11,9 +11,8 @@ export function Download({ release }: { release: Release | null }) {
         <h2 className="max-w-[18ch] text-3xl font-medium tracking-tight sm:text-4xl">
           Download
         </h2>
-        <p className="italic max-w-[52ch] text-muted">
-          Straight from project&apos;s GitHub
-          releases.
+        <p className="max-w-[52ch] text-muted">
+          Straight from project&apos;s GitHub releases.
         </p>
 
         <ReleaseCard initial={release} />
