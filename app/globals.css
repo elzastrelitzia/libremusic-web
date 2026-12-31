@@ -2,16 +2,16 @@
 
 /* monochrome tokens */
 :root {
-  --canvas: #ffffff;
-  --surface: #f6f6f7;
-  --surface-2: #fbfbfc;
-  --line: #e5e5e8;
+  --canvas: #111111;
+  --surface: #111111;
+  --surface-2: #111111;
+  --line: #26262b;
   --line-strong: #8e8e93;
-  --ink: #111113;
-  --ink-2: #45454b;
-  --muted: #52525a;
-  --tint: #eef2f6;
-  --tint-ink: #242424;
+  --ink: #f4f4f5;
+  --ink-2: #b6b6bd;
+  --muted: #a1a1a9;
+  --tint: #202020;
+  --tint-ink: #404040;
 }
 
 @theme inline {
@@ -29,24 +29,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #0a0a0b;
-    --surface: #141417;
-    --surface-2: #0f0f12;
-    --line: #26262b;
-    --line-strong: #8e8e93;
-    --ink: #f4f4f5;
-    --ink-2: #b6b6bd;
-    --muted: #a1a1a9;
-    --tint: #202020;
-    --tint-ink: #404040;
-  }
-}
-
 html {
   -webkit-text-size-adjust: 100%;
-  color-scheme: light dark;
+  color-scheme: dark;
 
   /* reserve scrollbar, avoid layout shift */
   scrollbar-gutter: stable;

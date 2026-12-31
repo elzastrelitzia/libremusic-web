@@ -57,7 +57,7 @@ export function Header() {
             alt=""
             width={24}
             height={24}
-            className="h-[24px] w-[24px] dark:invert"
+            className="h-[24px] w-[24px] invert"
           />
           <span className="text-[15px] font-medium tracking-tight">libremusic</span>
         </a>
