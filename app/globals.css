@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "SF Pro";
+  src: url("https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@8bfea09aa6f1139479f80358b2e1e5c6dc991a58/SF-Pro.ttf")
+    format("truetype");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* monochrome tokens */
 :root {
   --canvas: #111111;
@@ -25,7 +34,7 @@
   --color-muted: var(--muted);
   --color-tint: var(--tint);
   --color-tint-ink: var(--tint-ink);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: "SF Pro", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -58,7 +67,7 @@ html {
 body {
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
