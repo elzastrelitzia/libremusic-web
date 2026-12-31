@@ -19,7 +19,7 @@ export default async function Home() {
       <Header />
 
       <main id="top" className="flex-1">
-        <Hero hero={shots?.[0]} />
+        <Hero />
         <Gallery shots={shots} />
         <Features />
         <Download release={release} />
