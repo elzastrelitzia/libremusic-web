@@ -18,14 +18,14 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-ink-2 active:scale-[0.98]"
           >
             <DownloadSimple size={17} weight="bold" />
-            Get the app
+            Get the App
           </a>
           <a
             href={REPO_URL}
             className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink active:scale-[0.98]"
           >
             <GithubLogo size={17} weight="bold" />
-            Source code
+            Source Code
           </a>
         </div>
       </div>

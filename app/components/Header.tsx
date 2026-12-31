@@ -64,7 +64,7 @@ export function Header() {
         <div className="flex items-center gap-1 sm:gap-2">
           <a
             href={REPO_URL}
-            aria-label="Source code"
+            aria-label="Source Code"
             className="hidden items-center justify-center rounded-full p-2 text-muted transition-colors hover:text-ink sm:inline-flex"
           >
             <GithubLogo size={20} weight="bold" />

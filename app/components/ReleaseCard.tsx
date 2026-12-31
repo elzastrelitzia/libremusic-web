@@ -104,7 +104,7 @@ export function ReleaseCard({ initial }: { initial: Release | null }) {
             href={ALL_RELEASES_URL}
             className="r-btn inline-flex w-full items-center justify-center gap-2 border border-line-strong px-6 py-3.5 text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:border-ink active:scale-[0.98]"
           >
-            All releases
+            All Releases
           </a>
         </div>
       </div>

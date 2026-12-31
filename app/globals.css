@@ -84,13 +84,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* one radius scale: 8/6/4px */
+/* one radius scale: pill buttons, 8px panels, 4px chips */
 .r-panel {
   border-radius: 8px;
 }
 
 .r-btn {
-  border-radius: 6px;
+  border-radius: 9999px;
 }
 
 .r-chip {
