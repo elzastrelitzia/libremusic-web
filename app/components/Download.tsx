@@ -12,7 +12,7 @@ export function Download({ release }: { release: Release | null }) {
           Download
         </h2>
         <p className="italic max-w-[52ch] text-muted">
-          Builds are published straight to the project&apos;s GitHub
+          Straight from project&apos;s GitHub
           releases.
         </p>
 
