@@ -1,6 +1,9 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   ArrowsClockwise,
-  Car,
+  Devices,
+  DotsThree,
   Palette,
   Prohibit,
   TextT,
@@ -8,88 +11,129 @@ import {
   Waveform,
 } from "@phosphor-icons/react/dist/ssr";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+type Proof = {
+  file: string;
+  title: string;
+  body: string;
+  alt: string;
+  icon: typeof TextT;
+  tint?: boolean;
+};
+
+const PROOF: Proof[] = [
+  {
+    file: "lyrics.png",
+    title: "Synchronized lyrics",
+    body: "Fetch, read, and edit lyrics. Synced lines follow the track.",
+    alt: "libremusic lyrics screen with synced lines",
+    icon: TextT,
+  },
+  {
+    file: "normalization.png",
+    title: "Audio normalization",
+    body: "Even volume across every track, quiet or loud.",
+    alt: "libremusic audio normalization settings",
+    icon: Waveform,
+  },
+  {
+    file: "themes.png",
+    title: "Material You themes",
+    body: "Dynamic color pulled from your wallpaper, on your terms.",
+    alt: "libremusic Material You theme screen",
+    icon: Palette,
+    tint: true,
+  },
+  {
+    file: "sync.png",
+    title: "Network sync",
+    body: "Play on mobile and desktop, in sync over your local network.",
+    alt: "libremusic sync playback across mobile and desktop",
+    icon: Devices,
+  },
+];
+
+const ALSO = [
+  { label: "Offline cache", icon: ArrowsClockwise },
+  { label: "Lyrics translation", icon: Translate },
+  { label: "No ads", icon: Prohibit },
+  { label: "And many more", icon: DotsThree },
+];
+
+function hasAsset(file: string) {
+  return existsSync(join(process.cwd(), "public", "features", file));
+}
+
 export function Features() {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28">
       <h2 className="max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl">
-        What it does
+        Made for listening
       </h2>
       <p className="mt-4 max-w-[52ch] text-muted">
-        Everything below ships in the current release. The full list lives
-        in the project README.
+        All of this ships in the current release.
       </p>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="col-span-1 flex flex-col justify-center rounded-lg border border-line bg-surface p-6 sm:col-span-2 sm:p-8 lg:col-span-4">
-          <TextT size={22} weight="bold" className="text-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Synchronized lyrics
-          </h3>
-          <p className="mt-2 max-w-[46ch] text-muted">
-            Fetch, read, and edit lyrics. Synced lines follow the track.
-          </p>
-        </div>
+      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {PROOF.map(({ file, title, body, alt, icon: Icon, tint }) => (
+          <article
+            key={file}
+            className={`flex flex-col rounded-lg border border-line p-6 ${
+              tint ? "bg-tint" : "bg-surface"
+            }`}
+          >
+            <div className="overflow-hidden rounded-md border border-line bg-canvas">
+              {hasAsset(file) ? (
+                // next/image gains nothing on raw public assets in static export
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`${BASE}/features/${file}`}
+                  alt={alt}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="hatch grid aspect-[16/10] place-items-center"
+                >
+                  <Icon
+                    size={28}
+                    weight="bold"
+                    className={tint ? "text-tint-ink" : "text-muted"}
+                  />
+                </div>
+              )}
+            </div>
+            <div className="mt-5 flex items-start gap-3">
+              <Icon
+                size={22}
+                weight="bold"
+                className={
+                  tint ? "shrink-0 text-tint-ink" : "shrink-0 text-ink"
+                }
+              />
+              <div>
+                <h3 className="text-xl font-medium tracking-tight">{title}</h3>
+                <p className="mt-2 text-muted">{body}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
 
-        <div className="col-span-1 flex flex-col justify-center rounded-lg border border-line bg-tint p-6 sm:col-span-2 lg:col-span-2">
-          <Palette size={22} weight="bold" className="text-tint-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Material You themes
-          </h3>
-          <p className="mt-2 text-muted">
-            Dynamic color pulled from your wallpaper, on your terms.
-          </p>
-        </div>
-
-        <div className="hatch col-span-1 flex flex-col justify-center rounded-lg border border-line p-6 sm:col-span-1 lg:col-span-2">
-          <Waveform size={22} weight="bold" className="text-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Audio normalization
-          </h3>
-          <p className="mt-2 text-muted">
-            Even volume across every track, quiet or loud.
-          </p>
-        </div>
-
-        <div className="col-span-1 flex flex-col justify-center rounded-lg border border-line p-6 sm:col-span-1 lg:col-span-2">
-          <ArrowsClockwise size={22} weight="bold" className="text-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Offline cache
-          </h3>
-          <p className="mt-2 text-muted">
-            Save a song once, then play it with no connection at all.
-          </p>
-        </div>
-
-        <div className="col-span-1 flex flex-col justify-center rounded-lg border border-line p-6 sm:col-span-1 lg:col-span-2">
-          <Car size={22} weight="bold" className="text-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Android Auto
-          </h3>
-          <p className="mt-2 text-muted">
-            Take the library on the drive, hands on the wheel.
-          </p>
-        </div>
-
-        {/* wide cell uses row layout */}
-        <div className="col-span-1 flex flex-col justify-center gap-x-6 gap-y-3 rounded-lg border border-line bg-surface p-6 sm:col-span-2 sm:flex-row sm:items-center sm:p-8 lg:col-span-4">
-          <Prohibit size={22} weight="bold" className="shrink-0 text-ink" />
-          <div>
-            <h3 className="text-xl font-medium tracking-tight">No ads</h3>
-            <p className="mt-2 max-w-[52ch] text-muted">
-              Nothing between you and the track.
-            </p>
-          </div>
-        </div>
-
-        <div className="col-span-1 flex flex-col justify-center rounded-lg border border-line p-6 sm:col-span-1 lg:col-span-2">
-          <Translate size={22} weight="bold" className="text-ink" />
-          <h3 className="mt-4 text-xl font-medium tracking-tight">
-            Lyrics translation
-          </h3>
-          <p className="mt-2 text-muted">
-            Read the lyrics in another language.
-          </p>
-        </div>
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+        <h3 className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+          Also included
+        </h3>
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+          {ALSO.map(({ label, icon: Icon }) => (
+            <li key={label} className="inline-flex items-center gap-2">
+              <Icon size={16} weight="bold" className="text-ink" />
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
