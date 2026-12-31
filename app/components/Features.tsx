@@ -69,10 +69,10 @@ export function Features() {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28">
       <h2 className="max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl">
-        Made for listening
+        Features
       </h2>
-      <p className="mt-4 max-w-[52ch] text-muted">
-        All of this ships in the current release.
+      <p className="italic max-w-[52ch] text-muted">
+        with screenshots.
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">

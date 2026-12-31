@@ -11,10 +11,9 @@ export function Download({ release }: { release: Release | null }) {
         <h2 className="max-w-[18ch] text-3xl font-medium tracking-tight sm:text-4xl">
           Download
         </h2>
-        <p className="mt-4 max-w-[52ch] text-muted">
+        <p className="italic max-w-[52ch] text-muted">
           Builds are published straight to the project&apos;s GitHub
-          releases. The page always links to the newest one, so there is
-          nothing to keep in sync here.
+          releases.
         </p>
 
         <ReleaseCard initial={release} />
