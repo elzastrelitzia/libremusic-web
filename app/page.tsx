@@ -1,5 +1,4 @@
 import { getLatestRelease, getScreenshots } from "./lib/release";
-import { CursorTrail } from "./components/CursorTrail";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Gallery } from "./components/Gallery";
@@ -14,8 +13,6 @@ export default async function Home() {
   return (
     <>
       <div className="ambient" aria-hidden="true" />
-      <CursorTrail />
-
       <Header />
 
       <main id="top" className="flex-1">
