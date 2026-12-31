@@ -49,7 +49,7 @@ export function Header() {
         hidden ? "-translate-y-full" : ""
       }`}
     >
-      <nav className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-line bg-canvas/50 px-3 backdrop-blur-lg">
+      <nav className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-6 rounded-full border border-line bg-canvas/50 px-3 backdrop-blur-lg [@media(prefers-reduced-transparency:reduce)]:bg-canvas [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
         <a href="#top" className="flex items-center gap-1 px-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
