@@ -10,7 +10,7 @@ export function Hero() {
           Play almost any song, even offline.
         </h1>
         <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-muted sm:text-lg">
-          Fast, synced lyrics, and offline listening, and ad-free.
+          Fast, synced lyrics, offline listening and ad-free.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
