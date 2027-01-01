@@ -8,7 +8,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-5 pt-24 pb-12">
+    <section className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-5 pt-24 pb-12 border-b border-line">
       <div
         aria-hidden="true"
         className="mobile-hidden pointer-events-none absolute top-[13%] right-[6%] w-16 sm:top-[18%] sm:right-[8%] sm:w-48 lg:top-[18%] lg:right-[8%] lg:w-48"

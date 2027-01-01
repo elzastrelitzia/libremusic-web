@@ -70,7 +70,7 @@ function hasAsset(file: string) {
 
 export function Features() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28 border-t border-line">
+    <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28">
       <motion.h2
         {...reveal}
         className="motion max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl"
