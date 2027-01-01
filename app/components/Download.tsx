@@ -21,18 +21,24 @@ export function Download({ release }: { release: Release | null }) {
           whileInView={{ opacity: 1, scale: 1, rotate: 14 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 1.1, ease: EASE, delay: 0.15 }}
-          className="motion aspect-[15/14] w-full bg-[#FFFFFF]/30"
-          style={{
-            maskImage: `url(${BASE}/star3.svg)`,
-            WebkitMaskImage: `url(${BASE}/star3.svg)`,
-            maskRepeat: "no-repeat",
-            maskSize: "contain",
-            maskPosition: "center",
-            WebkitMaskRepeat: "no-repeat",
-            WebkitMaskSize: "contain",
-            WebkitMaskPosition: "center",
-          }}
-        />
+          className="motion aspect-[15/14] w-full"
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+            className="motion h-full w-full bg-[#FFFFFF]/30"
+            style={{
+              maskImage: `url(${BASE}/star3.svg)`,
+              WebkitMaskImage: `url(${BASE}/star3.svg)`,
+              maskRepeat: "no-repeat",
+              maskSize: "contain",
+              maskPosition: "center",
+              WebkitMaskRepeat: "no-repeat",
+              WebkitMaskSize: "contain",
+              WebkitMaskPosition: "center",
+            }}
+          />
+        </motion.div>
       </div>
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5">
         <motion.h2

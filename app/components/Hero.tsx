@@ -38,18 +38,24 @@ export function Hero() {
           initial={{ opacity: 0, scale: 1.06, rotate: 26 }}
           animate={{ opacity: 1, scale: 1, rotate: 18 }}
           transition={{ duration: 1.1, ease: EASE, delay: 0.32 }}
-          className="motion aspect-square w-full bg-muted/30"
-          style={{
-            maskImage: `url(${BASE}/star12.svg)`,
-            WebkitMaskImage: `url(${BASE}/star12.svg)`,
-            maskRepeat: "no-repeat",
-            maskSize: "contain",
-            maskPosition: "center",
-            WebkitMaskRepeat: "no-repeat",
-            WebkitMaskSize: "contain",
-            WebkitMaskPosition: "center",
-          }}
-        />
+          className="motion aspect-square w-full"
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 30, ease: "linear", repeat: Infinity }}
+            className="motion h-full w-full bg-muted/30"
+            style={{
+              maskImage: `url(${BASE}/star12.svg)`,
+              WebkitMaskImage: `url(${BASE}/star12.svg)`,
+              maskRepeat: "no-repeat",
+              maskSize: "contain",
+              maskPosition: "center",
+              WebkitMaskRepeat: "no-repeat",
+              WebkitMaskSize: "contain",
+              WebkitMaskPosition: "center",
+            }}
+          />
+        </motion.div>
       </div>
       <div className="relative flex max-w-2xl flex-col items-center text-center">
         <motion.h1
