@@ -9,8 +9,8 @@ import { REPO_URL } from "../lib/site";
 export function Header() {
   return (
     <motion.header
-      initial={{ opacity: 0, y: -72 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ y: -72 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
       className="motion fixed inset-x-0 top-0 z-40 px-5 pt-4"
     >
