@@ -57,7 +57,7 @@ export function ReleaseCard({ initial }: { initial: Release | null }) {
   return (
     <motion.div
       {...reveal}
-      className="motion r-panel mt-12 border border-line bg-canvas"
+      className="motion r-panel mt-12 border border-line bg-canvas/50 backdrop-blur-xl"
     >
       <div className="flex flex-col gap-8 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
         <div>
