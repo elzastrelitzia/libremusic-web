@@ -117,7 +117,9 @@ export function Features() {
                 size={22}
                 weight="bold"
                 className={
-                  tint ? "shrink-0 text-tint-ink" : "shrink-0 text-ink"
+                  tint
+                    ? "mt-[4px] shrink-0 text-ink"
+                    : "mt-[4px] shrink-0 text-ink"
                 }
               />
               <div>
