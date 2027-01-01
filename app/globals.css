@@ -9,6 +9,12 @@
   font-display: swap;
 }
 
+@media (max-width: 639px) {
+  .mobile-hidden {
+    display: none;
+  }
+}
+
 /* monochrome tokens */
 :root {
   --canvas: #111111;

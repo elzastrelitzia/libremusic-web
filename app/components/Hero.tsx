@@ -4,10 +4,54 @@ import * as motion from "motion/react-client";
 import { EASE } from "../lib/motion";
 import { REPO_URL } from "../lib/site";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function Hero() {
   return (
-    <section className="mx-auto flex min-h-dvh w-full max-w-6xl items-center justify-center px-5 pt-24 pb-12">
-      <div className="flex max-w-2xl flex-col items-center text-center">
+    <section className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-5 pt-24 pb-12">
+      <div
+        aria-hidden="true"
+        className="mobile-hidden pointer-events-none absolute top-[13%] right-[6%] w-16 sm:top-[18%] sm:right-[8%] sm:w-48 lg:top-[18%] lg:right-[8%] lg:w-48"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 1.06, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: -12 }}
+          transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+          className="motion aspect-[24/19] w-full bg-[#FFFFFFAF]"
+          style={{
+            maskImage: `url(${BASE}/heart.svg)`,
+            WebkitMaskImage: `url(${BASE}/heart.svg)`,
+            maskRepeat: "no-repeat",
+            maskSize: "contain",
+            maskPosition: "center",
+            WebkitMaskRepeat: "no-repeat",
+            WebkitMaskSize: "contain",
+            WebkitMaskPosition: "center",
+          }}
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[13%] left-[-6%] w-48 max-sm:top-[-8%] max-sm:bottom-auto sm:top-[-16%] sm:bottom-auto sm:left-[-15%] sm:w-lg lg:top-[-16%] lg:bottom-auto lg:left-[-15%] lg:w-lg"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 1.06, rotate: 26 }}
+          animate={{ opacity: 1, scale: 1, rotate: 18 }}
+          transition={{ duration: 1.1, ease: EASE, delay: 0.32 }}
+          className="motion aspect-square w-full bg-muted/30"
+          style={{
+            maskImage: `url(${BASE}/star12.svg)`,
+            WebkitMaskImage: `url(${BASE}/star12.svg)`,
+            maskRepeat: "no-repeat",
+            maskSize: "contain",
+            maskPosition: "center",
+            WebkitMaskRepeat: "no-repeat",
+            WebkitMaskSize: "contain",
+            WebkitMaskPosition: "center",
+          }}
+        />
+      </div>
+      <div className="relative flex max-w-2xl flex-col items-center text-center">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -20,7 +64,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 0.32 }}
-          className="motion mt-5 max-w-[42ch] text-base leading-relaxed text-muted sm:text-lg"
+          className="motion mt-5 max-w-[42ch] text-base leading-relaxed text-ink mix-blend-difference sm:text-lg"
         >
           Fast, synced lyrics, offline listening and ad-free.
         </motion.p>
@@ -39,7 +83,7 @@ export function Hero() {
           </a>
           <a
             href={REPO_URL}
-            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm font-medium text-ink transition duration-200 hover:border-ink active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full backdrop-blur-xl bg-black/67 border border-line-strong px-5 py-3 text-sm font-medium text-ink transition duration-200 hover:border-ink active:scale-[0.98]"
           >
             <GithubLogo size={17} weight="bold" />
             Source Code
