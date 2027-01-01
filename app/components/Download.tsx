@@ -1,3 +1,6 @@
+import * as motion from "motion/react-client";
+
+import { reveal } from "../lib/motion";
 import type { Release } from "../lib/release";
 import { ReleaseCard } from "./ReleaseCard";
 
@@ -8,12 +11,18 @@ export function Download({ release }: { release: Release | null }) {
       className="scroll-mt-20 border-t border-line bg-surface py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-6xl px-5">
-        <h2 className="max-w-[18ch] text-3xl font-medium tracking-tight sm:text-4xl">
+        <motion.h2
+          {...reveal}
+          className="motion max-w-[18ch] text-3xl font-medium tracking-tight sm:text-4xl"
+        >
           Download
-        </h2>
-        <p className="max-w-[52ch] text-muted">
+        </motion.h2>
+        <motion.p
+          {...reveal}
+          className="motion max-w-[52ch] text-muted"
+        >
           Straight from project&apos;s GitHub releases.
-        </p>
+        </motion.p>
 
         <ReleaseCard initial={release} />
       </div>

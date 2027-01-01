@@ -1,5 +1,7 @@
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import * as motion from "motion/react-client";
 
+import { reveal } from "../lib/motion";
 import { REPO_URL } from "../lib/site";
 
 const CREDITS = [
@@ -19,7 +21,10 @@ const CREDIT_LINK =
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line">
+    <motion.footer
+      {...reveal}
+      className="motion mt-auto border-t border-line"
+    >
       <div className="mx-auto w-full max-w-6xl px-5 py-10 lg:py-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
@@ -69,6 +74,6 @@ export function Footer() {
           in this project are owned by the respective owners.
         </p>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

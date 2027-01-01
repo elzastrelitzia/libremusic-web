@@ -1,3 +1,5 @@
+import * as motion from "motion/react-client";
+
 import { getLatestRelease } from "./lib/release";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -10,7 +12,17 @@ export default async function Home() {
 
   return (
     <>
-      <div className="ambient" aria-hidden="true" />
+      <motion.div
+        className="ambient motion"
+        aria-hidden="true"
+        animate={{ x: "-2rem", y: "1.5rem" }}
+        transition={{
+          duration: 28,
+          repeat: Infinity,
+          repeatType: "reverse",
+          ease: "easeInOut",
+        }}
+      />
       <Header />
 
       <main id="top" className="flex-1">

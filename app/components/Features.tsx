@@ -10,6 +10,9 @@ import {
   Translate,
   Waveform,
 } from "@phosphor-icons/react/dist/ssr";
+import * as motion from "motion/react-client";
+
+import { reveal } from "../lib/motion";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -68,18 +71,22 @@ function hasAsset(file: string) {
 export function Features() {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-28 border-t border-line">
-      <h2 className="max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl">
+      <motion.h2
+        {...reveal}
+        className="motion max-w-[22ch] text-3xl font-medium tracking-tight sm:text-4xl"
+      >
         Features
-      </h2>
-      <p className="max-w-[52ch] text-muted">
+      </motion.h2>
+      <motion.p {...reveal} className="motion max-w-[52ch] text-muted">
         with screenshots.
-      </p>
+      </motion.p>
 
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {PROOF.map(({ file, title, body, alt, icon: Icon, tint }) => (
-          <article
+          <motion.article
             key={file}
-            className={`flex flex-col rounded-lg border border-line p-6 ${
+            {...reveal}
+            className={`motion flex flex-col rounded-lg border border-line p-6 transition-colors duration-300 hover:border-line-strong ${
               tint ? "bg-tint" : "bg-surface"
             }`}
           >
@@ -118,11 +125,14 @@ export function Features() {
                 <p className="mt-2 text-muted">{body}</p>
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+      <motion.div
+        {...reveal}
+        className="motion mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6"
+      >
         <h3 className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
           Also included
         </h3>
@@ -134,7 +144,7 @@ export function Features() {
             </li>
           ))}
         </ul>
-      </div>
+      </motion.div>
     </section>
   );
 }

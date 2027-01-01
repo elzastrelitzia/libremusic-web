@@ -1,8 +1,10 @@
 "use client";
 
 import { DownloadSimple } from "@phosphor-icons/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { reveal } from "../lib/motion";
 import { formatBytes, formatDate, type Release } from "../lib/release";
 
 const RELEASES_URL =
@@ -53,7 +55,10 @@ export function ReleaseCard({ initial }: { initial: Release | null }) {
   }, []);
 
   return (
-    <div className="r-panel mt-12 border border-line bg-canvas">
+    <motion.div
+      {...reveal}
+      className="motion r-panel mt-12 border border-line bg-canvas"
+    >
       <div className="flex flex-col gap-8 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
         <div>
           <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-3">
@@ -95,19 +100,19 @@ export function ReleaseCard({ initial }: { initial: Release | null }) {
         <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row lg:flex-col lg:items-stretch">
           <a
             href={release?.apkUrl ?? RELEASES_URL}
-            className="r-btn inline-flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 text-[15px] font-medium whitespace-nowrap text-canvas transition-colors hover:bg-ink-2 active:scale-[0.98]"
+            className="r-btn inline-flex w-full items-center justify-center gap-2 bg-ink px-6 py-3.5 text-[15px] font-medium whitespace-nowrap text-canvas transition duration-200 hover:bg-ink-2 active:scale-[0.98]"
           >
             <DownloadSimple size={17} weight="bold" />
             Download APK
           </a>
           <a
             href={ALL_RELEASES_URL}
-            className="r-btn inline-flex w-full items-center justify-center gap-2 border border-line-strong px-6 py-3.5 text-[15px] font-medium whitespace-nowrap text-ink transition-colors hover:border-ink active:scale-[0.98]"
+            className="r-btn inline-flex w-full items-center justify-center gap-2 border border-line-strong px-6 py-3.5 text-[15px] font-medium whitespace-nowrap text-ink transition duration-200 hover:border-ink active:scale-[0.98]"
           >
             All Releases
           </a>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
